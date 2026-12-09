@@ -1,0 +1,20 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="auto-later">
+  <!-- auto-later：沙漏（蓝渐变）表示「等下一个时间点」，
+       漏下的沙流（青绿渐变）表示到点后自动把「继续」送回原会话 -->
+  <path d="M10.4 7.6h15.2" stroke="url(#al-frame)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M10.4 28.4h15.2" stroke="url(#al-frame)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M12.9 7.6 17.7 17.4M23.1 7.6 18.3 17.4M17.7 18 12.9 28.4M18.3 18 23.1 28.4"
+        stroke="url(#al-frame)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 16.4v8" stroke="url(#al-sand)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M14.6 27.4Q18 22.4 21.4 27.4Z" fill="url(#al-sand)"/>
+  <defs>
+    <linearGradient id="al-frame" x1="10" y1="7" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69B9FF"/>
+      <stop offset="1" stop-color="#324DE2"/>
+    </linearGradient>
+    <linearGradient id="al-sand" x1="18" y1="16" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45E7A4"/>
+      <stop offset="1" stop-color="#05909D"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,29 @@
+# auto-later bundle patch: 在宿主组合里插入 auto-later 这一行。
+#
+# 该行是纯宿主插件（无 client 半边）：监听 session/event 的 turn/end，
+# 识别额度类失败码后，用官方 ctx.schedule 服务排一条 at 任务，
+# 到点由 schedule 运行时把「继续」投回原会话。
+#
+# config 里的值是本行的可调参数；修改本文件后重载插件即可生效
+# （用户的 patch 层在升级后依然保留）。
+- insert:
+    - id: auto-later
+      name: 'auto-later'
+      config:
+        enabled: true
+        # 每日时间点，24 小时制 HH:mm。触发后取当前时间之后最近的一个。
+        timePoints:
+          - '09:00'
+          - '14:00'
+          - '20:00'
+        # 时间点所属时区（IANA 名）。宿主按此时区换算成 UTC 绝对时刻。
+        timeZone: 'Asia/Shanghai'
+        # 到点投回会话的正文。
+        message: '继续'
+        # 额外按原始错误串匹配的关键词（大小写不敏感）。
+        # dsh-llm 已把 provider 的 insufficient_quota 归一为 QUOTA，
+        # 这里保留原始串匹配以防有 provider 未走归一化。
+        extraTriggerCodes:
+          - 'insufficient_quota'
+        # 触发时刻至少要比「现在」晚多少秒，避免排出一个马上要触发的任务。
+        minLeadSeconds: 60

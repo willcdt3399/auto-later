@@ -1,0 +1,59 @@
+{
+  "name": "auto-later",
+  "version": "0.1.0",
+  "description": "额度耗尽（QUOTA / RATE_LIMIT）后自动排程「继续」：按预设的每日时间点，把一条「继续」排进 DSH 官方自动化任务，到点投回原会话。",
+  "icon": "./icon.svg",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "test"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "check": "node --check index.js",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "auto-later",
+    "quota",
+    "rate-limit",
+    "schedule",
+    "automation"
+  ],
+  "author": "willcdt3399 (https://github.com/willcdt3399)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/willcdt3399/auto-later.git"
+  },
+  "bugs": {
+    "url": "https://github.com/willcdt3399/auto-later/issues"
+  },
+  "homepage": "https://github.com/willcdt3399/auto-later#readme",
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

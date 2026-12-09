@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auto later",
+    "description": "Resumes a session that stopped on a quota or rate-limit failure. It picks the next configured daily time point and asks DSH's own automation tasks to deliver a \"continue\" message to that session at that moment, so the handover survives a restart and is visible in the Automation tasks page."
+  }
+}
